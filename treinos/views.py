@@ -52,10 +52,12 @@ def criar(request):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Cadastrar treino'
+            'titulo': 'Cadastrar treino',
+            'lista_url': 'treinos:lista',
+            'lista_titulo': 'Treinos',
         }
     )
 
@@ -82,10 +84,12 @@ def editar(request, pk):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Editar treino'
+            'titulo': 'Editar treino',
+            'lista_url': 'treinos:lista',
+            'lista_titulo': 'Treinos',
         }
     )
 
@@ -129,13 +133,12 @@ def detalhes(request, pk):
 
     exercicios = ', '.join(
         str(relacao.exercicio)
-      for relacao in treino.treino_exercicios.select_related('exercicio')
+        for relacao in treino.treino_exercicios.select_related('exercicio')
     ) or 'Nenhum exercício associado'
 
     campos = [
         ('Nome', treino.nome),
         ('Objetivo', treino.objetivo),
-
         ('Data de criação', treino.data_criacao),
         ('Instrutor', treino.instrutor),
         ('Alunos', alunos),
@@ -194,10 +197,12 @@ def criar_aluno_treino(request):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Atribuir treino ao aluno'
+            'titulo': 'Atribuir treino ao aluno',
+            'lista_url': 'treinos:lista_aluno_treino',
+            'lista_titulo': 'Treinos dos alunos',
         }
     )
 
@@ -224,10 +229,12 @@ def editar_aluno_treino(request, pk):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Editar treino do aluno'
+            'titulo': 'Editar treino do aluno',
+            'lista_url': 'treinos:lista_aluno_treino',
+            'lista_titulo': 'Treinos dos alunos',
         }
     )
 
@@ -324,10 +331,12 @@ def criar_treino_exercicio(request):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Adicionar exercício ao treino'
+            'titulo': 'Adicionar exercício ao treino',
+            'lista_url': 'treinos:lista_treino_exercicio',
+            'lista_titulo': 'Exercícios dos treinos',
         }
     )
 
@@ -354,10 +363,12 @@ def editar_treino_exercicio(request, pk):
 
     return render(
         request,
-        'crud/formulario.html',
+        'treinos/formulario.html',
         {
             'form': form,
-            'titulo': 'Editar exercício do treino'
+            'titulo': 'Editar exercício do treino',
+            'lista_url': 'treinos:lista_treino_exercicio',
+            'lista_titulo': 'Exercícios dos treinos',
         }
     )
 
