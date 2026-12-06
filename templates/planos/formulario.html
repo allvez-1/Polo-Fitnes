@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | polo-fitnes{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">{{ titulo }}</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'planos:lista' %}">Planos</a></li>
+        <li class="breadcrumb-item active">{{ titulo }}</li>
+    </ol>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            <i class="fas fa-tags me-1"></i>
+            Dados do Plano
+        </div>
+        <div class="card-body">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.nome.id_for_label }}" class="form-label fw-semibold">Nome do Plano</label>
+                        {{ form.nome }}
+                        {% if form.nome.errors %}
+                            <div class="text-danger small mt-1">{{ form.nome.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="{{ form.valor.id_for_label }}" class="form-label fw-semibold">Valor (R$)</label>
+                        {{ form.valor }}
+                        {% if form.valor.errors %}
+                            <div class="text-danger small mt-1">{{ form.valor.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="{{ form.duracao_dias.id_for_label }}" class="form-label fw-semibold">Duração (dias)</label>
+                        {{ form.duracao_dias }}
+                        {% if form.duracao_dias.errors %}
+                            <div class="text-danger small mt-1">{{ form.duracao_dias.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check form-switch mt-2">
+                            {{ form.ativo }}
+                            <label for="{{ form.ativo.id_for_label }}" class="form-check-label fw-semibold">Plano Ativo</label>
+                        </div>
+                        {% if form.ativo.errors %}
+                            <div class="text-danger small mt-1">{{ form.ativo.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Salvar
+                    </button>
+                    <a href="{% url 'planos:lista' %}" class="btn btn-secondary">
+                        <i class="fas fa-times me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
