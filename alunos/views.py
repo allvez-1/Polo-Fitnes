@@ -1,13 +1,23 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import AlunoForm
 from .models import Aluno
 
 
+def aluno_da_conta(request):
+    if request.user.is_superuser:
+        return None
+    return getattr(request.user, 'aluno', None)
+
+
 @login_required
 def lista(request):
+    aluno = aluno_da_conta(request)
+    if aluno is not None:
+        return redirect('alunos:detalhes', pk=aluno.pk)
     return render(request, 'crud/lista.html', {
         'objetos': Aluno.objects.select_related('plano').all(), 'titulo': 'Alunos',
         'criar_url': 'alunos:criar', 'editar_url': 'alunos:editar',
@@ -19,6 +29,8 @@ def lista(request):
 @login_required
 @permission_required('alunos.add_aluno', raise_exception=True)
 def criar(request):
+    if aluno_da_conta(request) is not None:
+        raise PermissionDenied
     form = AlunoForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
@@ -30,6 +42,8 @@ def criar(request):
 @login_required
 @permission_required('alunos.change_aluno', raise_exception=True)
 def editar(request, pk):
+    if aluno_da_conta(request) is not None:
+        raise PermissionDenied
     aluno = get_object_or_404(Aluno, pk=pk)
     form = AlunoForm(request.POST or None, instance=aluno)
     if request.method == 'POST' and form.is_valid():
@@ -42,6 +56,8 @@ def editar(request, pk):
 @login_required
 @permission_required('alunos.delete_aluno', raise_exception=True)
 def excluir(request, pk):
+    if aluno_da_conta(request) is not None:
+        raise PermissionDenied
     aluno = get_object_or_404(Aluno, pk=pk)
     if request.method == 'POST':
         aluno.delete()
@@ -52,7 +68,9 @@ def excluir(request, pk):
 
 @login_required
 def detalhes(request, pk):
-    aluno = get_object_or_404(Aluno, pk=pk)
+    aluno_da_sessao = aluno_da_conta(request)
+    alunos = Aluno.objects.filter(pk=aluno_da_sessao.pk) if aluno_da_sessao else Aluno.objects.all()
+    aluno = get_object_or_404(alunos, pk=pk)
 
     campos = [
         ('Nome', aluno.nome),
