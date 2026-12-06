@@ -35,6 +35,7 @@ def lista(request):
             'editar_url': 'treinos:editar',
             'excluir_url': 'treinos:excluir',
             'detalhes_url': 'treinos:detalhes',
+            'atalhos_treinos': True,
         }
     )
 

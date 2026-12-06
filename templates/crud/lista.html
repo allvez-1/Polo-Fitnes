@@ -17,6 +17,15 @@
             <button type="button" class="btn btn-outline-secondary" onclick="mostrarLista()">
                 <i class="fas fa-list me-1"></i> Listar
             </button>
+
+            {% if atalhos_treinos %}
+                <a href="{% url 'treinos:lista_aluno_treino' %}" class="btn btn-success">
+                    <i class="fas fa-user-check me-1"></i> Treinos dos alunos
+                </a>
+                <a href="{% url 'treinos:lista_treino_exercicio' %}" class="btn btn-info text-white">
+                    <i class="fas fa-dumbbell me-1"></i> Exercícios dos treinos
+                </a>
+            {% endif %}
         </div>
     </div>
 
