@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Meus treinos | Polo-Fitness{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Meus treinos</h1>
+    {% if not aluno %}
+        <div class="alert alert-info mt-4">Sua conta ainda não está associada a um aluno.</div>
+    {% elif not treinos %}
+        <div class="alert alert-info mt-4">Nenhum treino foi associado a você.</div>
+    {% else %}
+        {% for relacao in treinos %}
+            <div class="card mb-4">
+                <div class="card-header"><strong>{{ relacao.treino.nome }}</strong> — {{ relacao.treino.objetivo }}</div>
+                <div class="card-body">
+                    <p><strong>Instrutor:</strong> {{ relacao.treino.instrutor }}</p>
+                    <p><strong>Período:</strong> {{ relacao.data_inicio }}{% if relacao.data_fim %} até {{ relacao.data_fim }}{% endif %}</p>
+                    <table class="table table-striped">
+                        <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Carga</th><th>Descanso</th></tr></thead>
+                        <tbody>
+                        {% for item in relacao.treino.treino_exercicios.all %}
+                            <tr><td>{{ item.exercicio }}</td><td>{{ item.series }}</td><td>{{ item.repeticoes }}</td><td>{{ item.carga_kg }} kg</td><td>{{ item.descanso_segundos }} s</td></tr>
+                        {% empty %}<tr><td colspan="5">Nenhum exercício associado.</td></tr>{% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

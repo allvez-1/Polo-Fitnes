@@ -7,6 +7,7 @@ class InstrutorForm(forms.ModelForm):
         model = Instrutor
 
         fields = [
+            'usuario',
             'nome',
             'cpf',
             'especialidade',
@@ -15,6 +16,7 @@ class InstrutorForm(forms.ModelForm):
         ]
 
         widgets = {
+            'usuario': forms.Select(attrs={'class': 'form-select'}),
             'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome completo do instrutor'}),
             'cpf': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '000.000.000-00'}),
             'especialidade': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ex: Musculação, Funcional, Crossfit'}),

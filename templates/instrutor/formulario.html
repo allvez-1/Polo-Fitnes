@@ -27,6 +27,11 @@
                 {% endif %}
 
                 <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="{{ form.usuario.id_for_label }}" class="form-label fw-semibold">Usuário de acesso</label>
+                        {{ form.usuario }}
+                        {% if form.usuario.errors %}<div class="text-danger small mt-1">{{ form.usuario.errors }}</div>{% endif %}
+                    </div>
                     <div class="col-md-8">
                         <label for="{{ form.nome.id_for_label }}" class="form-label fw-semibold">Nome</label>
                         {{ form.nome }}

@@ -80,6 +80,12 @@
                             <div class="sb-nav-link-icon"><i class="fas fa-running"></i></div>
                             Treinos
                         </a>
+                        {% if user.is_authenticated and user.aluno %}
+                        <a class="nav-link" href="{% url 'treinos:meus_treinos' %}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-person-running"></i></div>
+                            Meus treinos
+                        </a>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="sb-sidenav-footer">

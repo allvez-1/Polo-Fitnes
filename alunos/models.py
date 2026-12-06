@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 from datetime import timedelta
 from django.utils import timezone
 
@@ -6,6 +7,13 @@ from planos.models import Plano
 
 
 class Aluno(models.Model):
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='aluno'
+    )
     nome = models.CharField(max_length=150)
     cpf = models.CharField(max_length=14, unique=True)
 

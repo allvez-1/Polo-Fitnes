@@ -15,6 +15,20 @@ from .models import (
 )
 
 
+@login_required
+def meus_treinos(request):
+    aluno = getattr(request.user, 'aluno', None)
+    if aluno is None:
+        return render(request, 'treinos/meus_treinos.html', {'aluno': None, 'treinos': []})
+
+    relacoes = AlunoTreino.objects.filter(
+        aluno=aluno
+    ).select_related('treino', 'treino__instrutor').prefetch_related(
+        'treino__treino_exercicios__exercicio'
+    )
+    return render(request, 'treinos/meus_treinos.html', {'aluno': aluno, 'treinos': relacoes})
+
+
 # ==========================
 # CRUD TREINO
 # ==========================

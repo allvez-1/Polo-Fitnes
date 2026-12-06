@@ -7,6 +7,7 @@ class AlunoForm(forms.ModelForm):
         model = Aluno
 
         fields = [
+            'usuario',
             'nome',
             'cpf',
             'data_matricula',
@@ -16,6 +17,7 @@ class AlunoForm(forms.ModelForm):
         ]
 
         widgets = {
+            'usuario': forms.Select(attrs={'class': 'form-select'}),
             'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome completo do aluno'}),
             'cpf': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '000.000.000-00'}),
             'data_matricula': forms.DateInput(

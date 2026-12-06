@@ -8,6 +8,8 @@ app_name = 'treinos'
 
 urlpatterns = [
 
+    path('meus/', views.meus_treinos, name='meus_treinos'),
+
     # ==========================
     # TREINO
     # ==========================
