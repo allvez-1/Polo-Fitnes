@@ -1,5 +1,4 @@
-from django.test import TestCase
-
+from django.contrib.auth import get_user_model
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
@@ -24,15 +23,24 @@ class PermissoesETreinoTests(TestCase):
         self.assertEqual(resposta.status_code, 403)
 
     def test_detalhes_treino_sem_exercicios(self):
-        instrutor = Instrutor.objects.create(username='instrutor_teste', nome='Instrutor Teste', cpf='00000000000', especialidade='Musculação', cref='TESTE123')
+        usuario_instrutor = get_user_model().objects.create_user(
+            username='instrutor_teste', password='teste_seguro_123'
+        )
+        instrutor = Instrutor.objects.create(
+            usuario=usuario_instrutor, nome='Instrutor Teste', cpf='00000000000',
+            especialidade='Musculação', cref='TESTE123'
+        )
         treino = Treino.objects.create(nome='Treino teste', objetivo='Condicionamento', instrutor=instrutor)
         resposta = self.client.get(reverse('treinos:detalhes', args=[treino.pk]))
         self.assertEqual(resposta.status_code, 200)
         self.assertContains(resposta, 'Nenhum exercício associado')
 
     def test_detalhes_treino_com_exercicio_associado(self):
+        usuario_instrutor = get_user_model().objects.create_user(
+            username='instrutor_exercicio', password='teste_seguro_123'
+        )
         instrutor = Instrutor.objects.create(
-            username='instrutor_exercicio', nome='Instrutor Exercicio',
+            usuario=usuario_instrutor, nome='Instrutor Exercicio',
             cpf='11111111111', especialidade='Musculação', cref='TESTE456'
         )
         treino = Treino.objects.create(nome='Treino A', objetivo='Força', instrutor=instrutor)
