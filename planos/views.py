@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models.deletion import ProtectedError
@@ -18,6 +19,7 @@ def criar(request):
     form = PlanoForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Plano cadastrado com sucesso.")
         return redirect('planos:lista')
     return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Cadastrar plano'})
 
@@ -29,6 +31,7 @@ def editar(request, pk):
     form = PlanoForm(request.POST or None, instance=plano)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Plano atualizado com sucesso.")
         return redirect('planos:lista')
     return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Editar plano'})
 
@@ -40,6 +43,7 @@ def excluir(request, pk):
     if request.method == 'POST':
         try:
             plano.delete()
+            messages.success(request, "Plano excluído com sucesso.")
         except ProtectedError:
             return render(request, 'crud/confirmar_exclusao.html', {
                 'objeto': plano, 'titulo': 'Excluir plano',

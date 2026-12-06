@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -45,6 +46,7 @@ def criar(request):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Treino cadastrado com sucesso.")
 
         return redirect(
             'treinos:lista'
@@ -77,6 +79,7 @@ def editar(request, pk):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Treino atualizado com sucesso.")
 
         return redirect(
             'treinos:lista'
@@ -104,6 +107,7 @@ def excluir(request, pk):
 
     if request.method == 'POST':
         treino.delete()
+        messages.success(request, "Treino excluído com sucesso.")
 
         return redirect(
             'treinos:lista'
@@ -190,6 +194,7 @@ def criar_aluno_treino(request):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Treino do aluno cadastrado com sucesso.")
 
         return redirect(
             'treinos:lista_aluno_treino'
@@ -222,6 +227,7 @@ def editar_aluno_treino(request, pk):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Treino do aluno atualizado com sucesso.")
 
         return redirect(
             'treinos:lista_aluno_treino'
@@ -249,6 +255,7 @@ def excluir_aluno_treino(request, pk):
 
     if request.method == 'POST':
         aluno_treino.delete()
+        messages.success(request, "Treino do aluno excluído com sucesso.")
 
         return redirect(
             'treinos:lista_aluno_treino'
@@ -324,6 +331,7 @@ def criar_treino_exercicio(request):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Exercício do treino cadastrado com sucesso.")
 
         return redirect(
             'treinos:lista_treino_exercicio'
@@ -356,6 +364,7 @@ def editar_treino_exercicio(request, pk):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Exercício do treino atualizado com sucesso.")
 
         return redirect(
             'treinos:lista_treino_exercicio'
@@ -383,6 +392,7 @@ def excluir_treino_exercicio(request, pk):
 
     if request.method == 'POST':
         treino_exercicio.delete()
+        messages.success(request, "Exercício do treino excluído com sucesso.")
 
         return redirect(
             'treinos:lista_treino_exercicio'

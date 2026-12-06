@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -21,6 +22,7 @@ def criar(request):
     form = AlunoForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Aluno cadastrado com sucesso.")
         return redirect('alunos:lista')
     return render(request, 'alunos/formulario.html', {'form': form, 'titulo': 'Cadastrar aluno'})
 
@@ -32,6 +34,7 @@ def editar(request, pk):
     form = AlunoForm(request.POST or None, instance=aluno)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Aluno atualizado com sucesso.")
         return redirect('alunos:lista')
     return render(request, 'alunos/formulario.html', {'form': form, 'titulo': 'Editar aluno'})
 
@@ -42,6 +45,7 @@ def excluir(request, pk):
     aluno = get_object_or_404(Aluno, pk=pk)
     if request.method == 'POST':
         aluno.delete()
+        messages.success(request, "Aluno excluído com sucesso.")
         return redirect('alunos:lista')
     return render(request, 'crud/confirmar_exclusao.html', {'objeto': aluno, 'titulo': 'Excluir aluno'})
 

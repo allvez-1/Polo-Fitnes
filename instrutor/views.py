@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models.deletion import ProtectedError
@@ -17,6 +18,7 @@ def criar(request):
     form = InstrutorForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Instrutor cadastrado com sucesso.")
         return redirect('instrutor:lista')
     return render(request, 'instrutor/formulario.html', {'form': form, 'titulo': 'Cadastrar instrutor'})
 
@@ -28,6 +30,7 @@ def editar(request, pk):
     form = InstrutorForm(request.POST or None, instance=instrutor)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Instrutor atualizado com sucesso.")
         return redirect('instrutor:lista')
     return render(request, 'instrutor/formulario.html', {'form': form, 'titulo': 'Editar instrutor'})
 
@@ -39,6 +42,7 @@ def excluir(request, pk):
     if request.method == 'POST':
         try:
             instrutor.delete()
+            messages.success(request, "Instrutor excluído com sucesso.")
         except ProtectedError:
             return render(request, 'crud/confirmar_exclusao.html', {
                 'objeto': instrutor, 'titulo': 'Excluir instrutor',

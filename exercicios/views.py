@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -28,6 +29,7 @@ def criar(request):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Exercício cadastrado com sucesso.")
 
         return redirect(
             'exercicios:lista'
@@ -58,6 +60,7 @@ def editar(request, pk):
 
     if request.method == 'POST' and form.is_valid():
         form.save()
+        messages.success(request, "Exercício atualizado com sucesso.")
 
         return redirect(
             'exercicios:lista'
@@ -83,6 +86,7 @@ def excluir(request, pk):
 
     if request.method == 'POST':
         exercicio.delete()
+        messages.success(request, "Exercício excluído com sucesso.")
 
         return redirect(
             'exercicios:lista'
