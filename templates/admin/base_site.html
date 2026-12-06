@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Polo Fitnes</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+{% if user.is_superuser %}
+<div style="padding: 0.5rem 1rem; text-align: right;">
+    <a href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" style="color: inherit;">
+        <span aria-hidden="true">🔔</span>
+        {% if solicitacoes_pendentes %}
+            {{ solicitacoes_pendentes }} solicitação(ões) de acesso pendente(s)
+        {% else %}
+            Nenhuma solicitação de acesso pendente
+        {% endif %}
+    </a>
+</div>
+{% endif %}
+{% endblock %}

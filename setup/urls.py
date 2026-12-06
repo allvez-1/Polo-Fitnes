@@ -34,6 +34,12 @@ urlpatterns = [
     ),
 
     path(
+        'buscar/',
+        views.buscar,
+        name='buscar'
+    ),
+
+    path(
         'alunos/',
         include('alunos.urls')
     ),

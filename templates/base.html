@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>{% block title %}Polo-Fitness{% endblock %}</title>
+    <title>{% block title %}Polo Fitnes{% endblock %}</title>
     <!-- Estilos do SB Admin -->
     <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
     <!-- Ícones FontAwesome -->
@@ -15,18 +15,29 @@
     <!-- Navbar Superior -->
     <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
         <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="{% url 'inicio' %}">Polo-Fitness</a>
+        <a class="navbar-brand ps-3" href="{% url 'inicio' %}">Polo Fitnes</a>
         <!-- Sidebar Toggle-->
         <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
         <!-- Navbar Search-->
-        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        {% if user.is_authenticated %}
+        <form class="navbar-search form-inline ms-auto me-0 me-md-3 my-2 my-md-0" method="get" action="{% url 'buscar' %}" role="search">
             <div class="input-group">
-                <input class="form-control" type="text" placeholder="Pesquisar..." aria-label="Pesquisar..." aria-describedby="btnNavbarSearch" />
-                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+                <label class="visually-hidden" for="navbarSearch">Pesquisar cadastros</label>
+                <input class="form-control" id="navbarSearch" name="q" type="search" placeholder="Pesquisar..." aria-label="Pesquisar cadastros" value="{{ request.GET.q|default:'' }}" />
+                <button class="btn btn-primary" id="btnNavbarSearch" type="submit" aria-label="Buscar"><i class="fas fa-search"></i></button>
             </div>
         </form>
+        {% endif %}
         <!-- Navbar Menu de Utilizador -->
         <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            {% if user.is_authenticated and user.is_superuser %}
+            <li class="nav-item">
+                <a class="nav-link position-relative" href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" aria-label="Solicitações de acesso pendentes: {{ solicitacoes_pendentes }}">
+                    <i class="fas fa-bell"></i>
+                    {% if solicitacoes_pendentes %}<span class="badge bg-danger rounded-pill">{{ solicitacoes_pendentes }}</span>{% endif %}
+                </a>
+            </li>
+            {% endif %}
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
@@ -121,7 +132,7 @@
             <footer class="py-4 bg-light mt-auto">
                 <div class="container-fluid px-4">
                     <div class="d-flex align-items-center justify-content-between small">
-                        <div class="text-muted">Copyright &copy; Polo-Fitness 2026</div>
+                        <div class="text-muted">Copyright &copy; Polo Fitnes 2026</div>
                         <div>
                             <a href="#">Política de Privacidade</a>
                             &middot;

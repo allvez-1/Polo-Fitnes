@@ -89,6 +89,9 @@ def criar(request):
             'treinos:lista'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',
@@ -122,6 +125,9 @@ def editar(request, pk):
             'treinos:lista'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',
@@ -237,6 +243,9 @@ def criar_aluno_treino(request):
             'treinos:lista_aluno_treino'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',
@@ -270,6 +279,9 @@ def editar_aluno_treino(request, pk):
             'treinos:lista_aluno_treino'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',
@@ -374,6 +386,9 @@ def criar_treino_exercicio(request):
             'treinos:lista_treino_exercicio'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',
@@ -407,6 +422,9 @@ def editar_treino_exercicio(request, pk):
             'treinos:lista_treino_exercicio'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'treinos/formulario.html',

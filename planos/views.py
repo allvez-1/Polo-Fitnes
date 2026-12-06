@@ -21,6 +21,9 @@ def criar(request):
         form.save()
         messages.success(request, "Plano cadastrado com sucesso.")
         return redirect('planos:lista')
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Cadastrar plano'})
 
 
@@ -33,6 +36,9 @@ def editar(request, pk):
         form.save()
         messages.success(request, "Plano atualizado com sucesso.")
         return redirect('planos:lista')
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Editar plano'})
 
 

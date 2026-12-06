@@ -20,6 +20,9 @@ def criar(request):
         form.save()
         messages.success(request, "Instrutor cadastrado com sucesso.")
         return redirect('instrutor:lista')
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(request, 'instrutor/formulario.html', {'form': form, 'titulo': 'Cadastrar instrutor'})
 
 
@@ -32,6 +35,9 @@ def editar(request, pk):
         form.save()
         messages.success(request, "Instrutor atualizado com sucesso.")
         return redirect('instrutor:lista')
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(request, 'instrutor/formulario.html', {'form': form, 'titulo': 'Editar instrutor'})
 
 

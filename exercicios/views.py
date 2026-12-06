@@ -35,6 +35,9 @@ def criar(request):
             'exercicios:lista'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'exercicios/formulario.html',
@@ -66,6 +69,9 @@ def editar(request, pk):
             'exercicios:lista'
         )
 
+    else:
+        if request.method == 'POST':
+            messages.error(request, 'Confira os campos destacados e tente novamente.')
     return render(
         request,
         'exercicios/formulario.html',

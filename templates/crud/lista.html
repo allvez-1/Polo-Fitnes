@@ -3,6 +3,7 @@
 {% block content %}
 <div class="container-fluid px-4">
     <h1 class="mt-4">{{ titulo }}</h1>
+    <p class="text-muted">Total cadastrado: <strong>{{ objetos|length }}</strong>{% if objetos|length == 1 %} registro{% else %} registros{% endif %}</p>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Dashboard</a></li>
         <li class="breadcrumb-item active">{{ titulo }}</li>

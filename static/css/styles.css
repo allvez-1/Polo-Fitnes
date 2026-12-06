@@ -11241,3 +11241,79 @@ body {
   font-size: 0.75rem;
   border-radius: 0.375rem !important;
 }
+
+.navbar-search {
+  width: min(32vw, 22rem);
+  min-width: 11rem;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-search {
+    width: 42vw;
+    min-width: 8rem;
+  }
+}
+
+/* Movimento sutil para os cartões do painel. */
+.dashboard-content {
+  animation: painel-aparecer 0.65s ease-out both;
+}
+
+.dashboard-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.35rem 1rem rgba(33, 37, 41, 0.12);
+  animation: painel-aparecer 0.55s ease-out both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.row > div:nth-child(2) .dashboard-card { animation-delay: 0.06s; }
+.row > div:nth-child(3) .dashboard-card { animation-delay: 0.12s; }
+.row > div:nth-child(4) .dashboard-card { animation-delay: 0.18s; }
+.row > div:nth-child(5) .dashboard-card { animation-delay: 0.24s; }
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0.8rem 1.5rem rgba(33, 37, 41, 0.2);
+}
+
+.dashboard-card .card-body {
+  padding: 1.4rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.dashboard-card .card-body strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.dashboard-card .card-footer {
+  background: rgba(0, 0, 0, 0.08);
+  border-top: 0;
+}
+
+.dashboard-card .card-footer a {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.dashboard-card .card-footer a:hover {
+  transform: translateX(4px);
+}
+
+@keyframes painel-aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-content,
+  .dashboard-card,
+  .dashboard-card .card-footer a {
+    animation: none;
+    transition: none;
+  }
+}

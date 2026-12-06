@@ -11,6 +11,8 @@
         <li>
             <strong>{{ campo }}:</strong> {{ valor }}
         </li>
+    {% empty %}
+        <li>Nenhum detalhe disponível.</li>
     {% endfor %}
 </ul>
 

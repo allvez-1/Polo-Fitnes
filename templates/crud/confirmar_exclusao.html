@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ titulo }} | polo-fitnes{% endblock %}
+{% block title %}{{ titulo }} | Polo Fitnes{% endblock %}
 
 {% block content %}
     <h1>{{ titulo }}</h1>
-    {% if erro %}<p>{{ erro }}</p>{% endif %}
-    <p>Tem certeza de que deseja excluir <strong>{{ objeto }}</strong>?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Confirmar exclusão</button>
-    </form>
+    {% if erro %}
+        <div class="alert alert-danger" role="alert">{{ erro }}</div>
+    {% else %}
+        <p>Tem certeza de que deseja excluir <strong>{{ objeto }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+        </form>
+    {% endif %}
     <p><a href="javascript:history.back()">Cancelar</a></p>
 {% endblock %}
