@@ -4,7 +4,7 @@
 
 {% block content %}
     <h1>Criar conta</h1>
-    <p>Após o cadastro, um administrador precisará ativar sua conta.</p>
+    <p>Escolha se você é aluno ou instrutor. Sua conta só poderá entrar após a aprovação de um superusuário.</p>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}

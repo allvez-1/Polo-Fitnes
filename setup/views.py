@@ -1,7 +1,9 @@
 from django.contrib.auth.decorators import login_not_required, login_required
 from django.shortcuts import redirect, render
+from django.db import transaction
 
 from .forms import PublicSignUpForm
+from .models import SolicitacaoAcesso
 
 
 @login_required
@@ -19,9 +21,11 @@ def cadastro(request):
 
     form = PublicSignUpForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
-        usuario = form.save(commit=False)
-        usuario.is_active = False
-        usuario.save()
+        with transaction.atomic():
+            usuario = form.save(commit=False)
+            usuario.is_active = False
+            usuario.save()
+            SolicitacaoAcesso.objects.create(usuario=usuario, perfil=form.cleaned_data['perfil'])
         return redirect('cadastro_pendente')
 
     return render(request, 'registration/cadastro.html', {'form': form})
