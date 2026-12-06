@@ -1,5 +1,4 @@
 from django import forms
-
 from .models import Aluno
 
 
@@ -17,11 +16,14 @@ class AlunoForm(forms.ModelForm):
         ]
 
         widgets = {
+            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome completo do aluno'}),
+            'cpf': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '000.000.000-00'}),
             'data_matricula': forms.DateInput(
-                attrs={'type': 'date'}
+                attrs={'type': 'date', 'class': 'form-control'}
             ),
-
             'data_vencimento': forms.DateInput(
-                attrs={'type': 'date'}
+                attrs={'type': 'date', 'class': 'form-control'}
             ),
+            'plano': forms.Select(attrs={'class': 'form-select'}),
+            'ativo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
