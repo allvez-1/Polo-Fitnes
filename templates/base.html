@@ -86,6 +86,12 @@
                             Meus treinos
                         </a>
                         {% endif %}
+                        {% if user.is_authenticated and user.instrutor %}
+                        <a class="nav-link" href="{% url 'treinos:meus_treinos_instrutor' %}">
+                            <div class="sb-nav-link-icon"><i class="fas fa-user-tie"></i></div>
+                            Treinos que ensino
+                        </a>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="sb-sidenav-footer">

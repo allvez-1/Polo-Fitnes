@@ -29,6 +29,18 @@ def meus_treinos(request):
     return render(request, 'treinos/meus_treinos.html', {'aluno': aluno, 'treinos': relacoes})
 
 
+@login_required
+def meus_treinos_instrutor(request):
+    instrutor = getattr(request.user, 'instrutor', None)
+    treinos = Treino.objects.filter(instrutor=instrutor).prefetch_related(
+        'alunos_treinos__aluno', 'treino_exercicios__exercicio'
+    ) if instrutor is not None else []
+    return render(request, 'treinos/meus_treinos_instrutor.html', {
+        'instrutor': instrutor,
+        'treinos': treinos,
+    })
+
+
 # ==========================
 # CRUD TREINO
 # ==========================

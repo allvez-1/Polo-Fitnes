@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Treinos que ensino | Polo-Fitness{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Treinos que ensino</h1>
+    {% if not instrutor %}
+        <div class="alert alert-info mt-4">Sua conta ainda não está associada a um instrutor.</div>
+    {% elif not treinos %}
+        <div class="alert alert-info mt-4">Nenhum treino está associado a você.</div>
+    {% else %}
+        {% for treino in treinos %}
+            <div class="card mb-4">
+                <div class="card-header"><strong>{{ treino.nome }}</strong> — {{ treino.objetivo }}</div>
+                <div class="card-body">
+                    <p><strong>Alunos:</strong>
+                        {% for relacao in treino.alunos_treinos.all %}
+                            {{ relacao.aluno.nome }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}Nenhum aluno associado{% endfor %}
+                    </p>
+                    <h2 class="h6">Exercícios</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Carga</th><th>Descanso</th></tr></thead>
+                            <tbody>
+                            {% for item in treino.treino_exercicios.all %}
+                                <tr><td>{{ item.exercicio }}</td><td>{{ item.series }}</td><td>{{ item.repeticoes }}</td><td>{{ item.carga_kg }} kg</td><td>{{ item.descanso_segundos }} s</td></tr>
+                            {% empty %}<tr><td colspan="5">Nenhum exercício associado.</td></tr>{% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}
