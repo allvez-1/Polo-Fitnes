@@ -19,7 +19,7 @@ def criar(request):
     if request.method == 'POST' and form.is_valid():
         form.save()
         return redirect('planos:lista')
-    return render(request, 'crud/formulario.html', {'form': form, 'titulo': 'Cadastrar plano'})
+    return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Cadastrar plano'})
 
 
 @login_required
@@ -30,7 +30,7 @@ def editar(request, pk):
     if request.method == 'POST' and form.is_valid():
         form.save()
         return redirect('planos:lista')
-    return render(request, 'crud/formulario.html', {'form': form, 'titulo': 'Editar plano'})
+    return render(request, 'planos/formulario.html', {'form': form, 'titulo': 'Editar plano'})
 
 
 @login_required
@@ -48,6 +48,7 @@ def excluir(request, pk):
         else:
             return redirect('planos:lista')
     return render(request, 'crud/confirmar_exclusao.html', {'objeto': plano, 'titulo': 'Excluir plano'})
+
 
 @login_required
 def detalhes(request, pk):
