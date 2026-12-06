@@ -15,6 +15,16 @@ from .models import (
 )
 
 
+def treinos_visiveis(request):
+    treinos = Treino.objects.all()
+    if request.user.is_superuser:
+        return treinos
+    instrutor = getattr(request.user, 'instrutor', None)
+    if instrutor is not None:
+        return treinos.filter(instrutor=instrutor)
+    return treinos
+
+
 @login_required
 def meus_treinos(request):
     aluno = getattr(request.user, 'aluno', None)
@@ -47,9 +57,9 @@ def meus_treinos_instrutor(request):
 
 @login_required
 def lista(request):
-    treinos = Treino.objects.select_related(
+    treinos = treinos_visiveis(request).select_related(
         'instrutor'
-    ).all()
+    )
 
     return render(
         request,
@@ -153,7 +163,7 @@ def excluir(request, pk):
 @login_required
 def detalhes(request, pk):
     treino = get_object_or_404(
-        Treino,
+        treinos_visiveis(request),
         pk=pk
     )
 

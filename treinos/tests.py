@@ -41,3 +41,25 @@ class PermissoesETreinoTests(TestCase):
         resposta = self.client.get(reverse('treinos:detalhes', args=[treino.pk]))
         self.assertEqual(resposta.status_code, 200)
         self.assertContains(resposta, 'Agachamento')
+
+
+class VisibilidadeTreinosInstrutorTests(TestCase):
+    def test_instrutor_ve_apenas_seus_treinos(self):
+        usuario = User.objects.create_user(username='instrutor_login', password='teste_seguro_123')
+        instrutor = Instrutor.objects.create(
+            usuario=usuario, nome='Instrutor A', cpf='22222222222',
+            especialidade='Musculação', cref='TESTE789'
+        )
+        outro = Instrutor.objects.create(
+            nome='Instrutor B', cpf='33333333333',
+            especialidade='Musculação', cref='TESTE790'
+        )
+        proprio = Treino.objects.create(nome='Treino próprio', objetivo='Força', instrutor=instrutor)
+        alheio = Treino.objects.create(nome='Treino alheio', objetivo='Força', instrutor=outro)
+        self.client.force_login(usuario)
+
+        resposta = self.client.get(reverse('treinos:lista'))
+        self.assertContains(resposta, proprio.nome)
+        self.assertNotContains(resposta, alheio.nome)
+        self.assertEqual(self.client.get(reverse('treinos:detalhes', args=[proprio.pk])).status_code, 200)
+        self.assertEqual(self.client.get(reverse('treinos:detalhes', args=[alheio.pk])).status_code, 404)
