@@ -35,7 +35,7 @@ def criar(request):
 
     return render(
         request,
-        'crud/formulario.html',
+        'exercicios/formulario.html',
         {
             'form': form,
             'titulo': 'Cadastrar exercício'
@@ -65,7 +65,7 @@ def editar(request, pk):
 
     return render(
         request,
-        'crud/formulario.html',
+        'exercicios/formulario.html',
         {
             'form': form,
             'titulo': 'Editar exercício'
