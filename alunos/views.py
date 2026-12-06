@@ -22,7 +22,7 @@ def criar(request):
     if request.method == 'POST' and form.is_valid():
         form.save()
         return redirect('alunos:lista')
-    return render(request, 'crud/formulario.html', {'form': form, 'titulo': 'Cadastrar aluno'})
+    return render(request, 'alunos/formulario.html', {'form': form, 'titulo': 'Cadastrar aluno'})
 
 
 @login_required
@@ -33,7 +33,7 @@ def editar(request, pk):
     if request.method == 'POST' and form.is_valid():
         form.save()
         return redirect('alunos:lista')
-    return render(request, 'crud/formulario.html', {'form': form, 'titulo': 'Editar aluno'})
+    return render(request, 'alunos/formulario.html', {'form': form, 'titulo': 'Editar aluno'})
 
 
 @login_required
@@ -44,6 +44,7 @@ def excluir(request, pk):
         aluno.delete()
         return redirect('alunos:lista')
     return render(request, 'crud/confirmar_exclusao.html', {'objeto': aluno, 'titulo': 'Excluir aluno'})
+
 
 @login_required
 def detalhes(request, pk):
