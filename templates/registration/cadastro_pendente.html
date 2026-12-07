@@ -1,9 +1,14 @@
-{% extends 'base.html' %}
+{% extends 'registration/auth_base.html' %}
 
-{% block title %}Cadastro recebido | Polo Fitnes{% endblock %}
+{% block title %}Solicitação recebida | Polo Fitnes{% endblock %}
+{% block brand_copy %}A equipe do Polo Fitnes analisará sua solicitação de acesso.{% endblock %}
 
-{% block content %}
-    <h1>Cadastro recebido</h1>
-    <p>Sua conta aguarda a aprovação de um superusuário. Depois, ela deverá ser vinculada ao cadastro de aluno ou instrutor correspondente.</p>
-    <p><a href="{% url 'login' %}">Ir para o login</a></p>
+{% block auth_content %}
+<div class="login-heading">
+    <p class="login-eyebrow">SOLICITAÇÃO ENVIADA</p>
+    <h2>Cadastro recebido</h2>
+    <p>Sua conta aguarda aprovação de um superusuário. Após a aprovação, seu perfil será criado ou vinculado automaticamente aos dados informados.</p>
+</div>
+<div class="password-reset-note" role="status">Você poderá entrar depois que o administrador aprovar sua solicitação.</div>
+<div class="login-signup"><a href="{% url 'login' %}">Voltar para o login</a></div>
 {% endblock %}

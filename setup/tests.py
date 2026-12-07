@@ -21,6 +21,10 @@ class CadastroComAprovacaoTests(TestCase):
             'password1': 'SenhaForte123!',
             'password2': 'SenhaForte123!',
             'perfil': 'instrutor',
+            'nome': 'Instrutor Novo',
+            'cpf': '90123456789',
+            'especialidade': 'Musculação',
+            'cref': 'CREF-NOVO-1',
         })
         self.assertRedirects(resposta, reverse('cadastro_pendente'))
         usuario = get_user_model().objects.get(username='novo_instrutor')
@@ -32,6 +36,68 @@ class CadastroComAprovacaoTests(TestCase):
         superusuario = get_user_model().objects.create_superuser('admin_teste', 'admin@example.com', 'SenhaForte123!')
         self.assertTrue(admin.has_change_permission(type('Request', (), {'user': superusuario})()))
         self.assertFalse(admin.has_change_permission(type('Request', (), {'user': usuario})()))
+
+    def test_aprovacao_cria_aluno_e_exibe_no_crud(self):
+        plano = Plano.objects.create(nome='Plano de entrada', valor='89.90', duracao_dias=30)
+        resposta = self.client.post(reverse('cadastro'), {
+            'username': 'novo_aluno',
+            'email': 'aluno@example.com',
+            'password1': 'SenhaForte123!',
+            'password2': 'SenhaForte123!',
+            'perfil': 'aluno',
+            'nome': 'Aluno Novo',
+            'cpf': '90123456788',
+            'plano': plano.pk,
+        })
+        self.assertRedirects(resposta, reverse('cadastro_pendente'))
+        usuario = get_user_model().objects.get(username='novo_aluno')
+        solicitacao = usuario.solicitacao_acesso
+
+        superusuario = get_user_model().objects.create_superuser(
+            'admin_aprovacao', 'admin-aprovacao@example.com', 'SenhaForte123!'
+        )
+        self.client.force_login(superusuario)
+        resposta = self.client.post(reverse('admin:setup_solicitacaoacesso_changelist'), {
+            'action': 'aprovar_contas',
+            '_selected_action': [solicitacao.pk],
+        }, follow=True)
+
+        self.assertEqual(resposta.status_code, 200)
+        usuario.refresh_from_db()
+        solicitacao.refresh_from_db()
+        self.assertTrue(usuario.is_active)
+        self.assertTrue(solicitacao.aprovada)
+        self.assertEqual(usuario.aluno.nome, 'Aluno Novo')
+        self.assertEqual(usuario.aluno.cpf, '90123456788')
+        self.assertEqual(usuario.aluno.plano, plano)
+        self.assertContains(self.client.get(reverse('alunos:lista')), 'Aluno Novo')
+
+    def test_perfil_pode_ser_vinculado_a_solicitacao_ja_aprovada(self):
+        plano = Plano.objects.create(nome='Plano legado', valor='89.90', duracao_dias=30)
+        usuario = get_user_model().objects.create_user(
+            'aluno_legado', 'aluno-legado@example.com', 'SenhaForte123!', is_active=True
+        )
+        solicitacao = SolicitacaoAcesso.objects.create(
+            usuario=usuario,
+            perfil=SolicitacaoAcesso.Perfil.ALUNO,
+            aprovada=True,
+            nome='Aluno legado',
+            cpf='90123456787',
+            plano=plano,
+        )
+        superusuario = get_user_model().objects.create_superuser(
+            'admin_legado', 'admin-legado@example.com', 'SenhaForte123!'
+        )
+        self.client.force_login(superusuario)
+
+        resposta = self.client.post(reverse('admin:setup_solicitacaoacesso_changelist'), {
+            'action': 'aprovar_contas',
+            '_selected_action': [solicitacao.pk],
+        }, follow=True)
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual(usuario.aluno.nome, 'Aluno legado')
+        self.assertContains(self.client.get(reverse('alunos:lista')), 'Aluno legado')
 
 
 class CRUDPrincipalTests(TestCase):

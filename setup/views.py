@@ -80,7 +80,15 @@ def cadastro(request):
             usuario = form.save(commit=False)
             usuario.is_active = False
             usuario.save()
-            SolicitacaoAcesso.objects.create(usuario=usuario, perfil=form.cleaned_data['perfil'])
+            SolicitacaoAcesso.objects.create(
+                usuario=usuario,
+                perfil=form.cleaned_data['perfil'],
+                nome=form.cleaned_data['nome'],
+                cpf=form.cleaned_data['cpf'],
+                plano=form.cleaned_data['plano'],
+                especialidade=form.cleaned_data['especialidade'],
+                cref=form.cleaned_data['cref'],
+            )
         return redirect('cadastro_pendente')
 
     return render(request, 'registration/cadastro.html', {'form': form})

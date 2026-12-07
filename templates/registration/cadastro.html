@@ -1,14 +1,52 @@
-{% extends 'base.html' %}
+{% extends 'registration/auth_base.html' %}
 
-{% block title %}Criar conta | Polo Fitnes{% endblock %}
+{% block title %}Solicitar cadastro | Polo Fitnes{% endblock %}
+{% block brand_copy %}Peça acesso ao sistema e acompanhe sua rotina de treinos no Polo Fitnes.{% endblock %}
 
-{% block content %}
-    <h1>Criar conta</h1>
-    <p>Escolha se você é aluno ou instrutor. Sua conta só poderá entrar após a aprovação de um superusuário.</p>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Cadastrar</button>
-    </form>
-    <p><a href="{% url 'login' %}">Já tenho uma conta</a></p>
+{% block auth_content %}
+<div class="login-heading">
+    <p class="login-eyebrow">NOVO ACESSO</p>
+    <h2>Solicitar cadastro</h2>
+    <p>Preencha os dados do perfil. Um administrador analisará sua solicitação.</p>
+</div>
+
+{% if form.non_field_errors %}
+    <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+        <div class="signup-field" data-signup-field="{{ field.name }}"{% if field.name == 'plano' %} data-profile="aluno"{% elif field.name == 'especialidade' or field.name == 'cref' %} data-profile="instrutor"{% endif %}>
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="signup-help">{{ field.help_text|safe }}</div>{% endif %}
+            {% if field.errors %}<div class="signup-errors" role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn login-submit mt-2">Enviar solicitação <span class="login-arrow" aria-hidden="true">→</span></button>
+</form>
+
+<div class="login-signup">
+    Já tem uma conta?
+    <a href="{% url 'login' %}">Voltar para o login</a>
+</div>
+{% endblock %}
+
+{% block auth_scripts %}
+<script>
+    (function () {
+        const perfil = document.getElementById('id_perfil');
+        const camposCondicionais = document.querySelectorAll('[data-profile]');
+        function atualizarCampos() {
+            camposCondicionais.forEach(function (campo) {
+                campo.hidden = campo.dataset.profile !== perfil.value;
+            });
+        }
+        if (perfil) {
+            perfil.addEventListener('change', atualizarCampos);
+            atualizarCampos();
+        }
+    })();
+</script>
 {% endblock %}

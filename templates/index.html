@@ -17,11 +17,11 @@
 
 {% if user.is_superuser and solicitacoes_pendentes %}
 <div class="alert alert-warning" role="status">
-    Há {{ solicitacoes_pendentes }} solicitação(ões) de acesso aguardando análise.
+    Há {{ solicitacoes_pendentes }} solicitação(ões) aguardando aprovação ou vínculo de perfil.
     <a href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" class="alert-link">Analisar solicitações</a>
 </div>
 {% elif user.is_superuser %}
-<div class="alert alert-success" role="status">Não há solicitações de acesso pendentes.</div>
+<div class="alert alert-success" role="status">Não há solicitações aguardando aprovação ou vínculo.</div>
 {% endif %}
 </div>
 {% endblock %}

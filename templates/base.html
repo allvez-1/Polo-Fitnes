@@ -32,7 +32,7 @@
         <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
             {% if user.is_authenticated and user.is_superuser %}
             <li class="nav-item">
-                <a class="nav-link position-relative" href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" aria-label="Solicitações de acesso pendentes: {{ solicitacoes_pendentes }}">
+                <a class="nav-link position-relative" href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" aria-label="Solicitações aguardando aprovação ou vínculo: {{ solicitacoes_pendentes }}">
                     <i class="fas fa-bell"></i>
                     {% if solicitacoes_pendentes %}<span class="badge bg-danger rounded-pill">{{ solicitacoes_pendentes }}</span>{% endif %}
                 </a>

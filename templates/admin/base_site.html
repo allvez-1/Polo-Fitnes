@@ -10,9 +10,9 @@
     <a href="{% url 'admin:setup_solicitacaoacesso_changelist' %}" style="color: inherit;">
         <span aria-hidden="true">🔔</span>
         {% if solicitacoes_pendentes %}
-            {{ solicitacoes_pendentes }} solicitação(ões) de acesso pendente(s)
+            {{ solicitacoes_pendentes }} solicitação(ões) aguardando aprovação ou vínculo de perfil
         {% else %}
-            Nenhuma solicitação de acesso pendente
+            Nenhuma solicitação aguardando aprovação ou vínculo
         {% endif %}
     </a>
 </div>

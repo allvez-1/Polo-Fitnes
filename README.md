@@ -61,7 +61,11 @@ python manage.py createsuperuser
 
 Informe o nome de usuário, e-mail e senha solicitados no terminal. Depois de iniciar o servidor, entre em `http://127.0.0.1:8000/admin/` com essas credenciais.
 
-O superusuário pode administrar os cadastros e aprovar solicitações de acesso. Contas criadas pelo formulário público ficam inativas até serem aprovadas. Após a aprovação, associe o usuário ao cadastro de aluno ou instrutor correspondente.
+O superusuário pode administrar os cadastros e aprovar solicitações de acesso. Contas criadas pelo formulário público ficam inativas até serem aprovadas. Na aprovação, o sistema cria o cadastro de aluno/instrutor com os dados solicitados ou associa a conta a um perfil existente com o mesmo CPF. Solicitações antigas sem dados de perfil precisam ser completadas pelo administrador antes da aprovação.
+
+## Recuperação de senha
+
+Na tela de login, use **Esqueceu a senha?** e informe o e-mail da conta. Por padrão, durante o desenvolvimento, Django imprime a mensagem com o link de redefinição no terminal onde `runserver` está executando. Para enviar mensagens reais, configure `EMAIL_BACKEND` como `django.core.mail.backends.smtp.EmailBackend` e defina `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` ou `EMAIL_USE_SSL` e `DEFAULT_FROM_EMAIL` como variáveis de ambiente. Não coloque credenciais SMTP no repositório.
 
 ## Executar localmente
 
