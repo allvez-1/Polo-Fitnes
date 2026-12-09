@@ -1,23 +1,48 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ titulo }} | Polo Fitnes{% endblock %}
+{% block title %}{{ titulo }} | polo-fitnes{% endblock %}
 
 {% block content %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">{{ titulo }}</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Dashboard</a></li>
+        <li class="breadcrumb-item active">{{ titulo }}</li>
+    </ol>
 
-<h1>{{ titulo }}</h1>
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            <i class="fas fa-circle-info me-1"></i>
+            {{ objeto }}
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle mb-0">
+                    <tbody>
+                        {% for rotulo, valor in campos %}
+                            <tr>
+                                <th class="bg-light" style="width: 240px;">{{ rotulo }}</th>
+                                <td>{{ valor|default:"—" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-muted text-center py-3">
+                                    Nenhuma informação disponível.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
 
-<ul>
-    {% for campo, valor in campos %}
-        <li>
-            <strong>{{ campo }}:</strong> {{ valor }}
-        </li>
-    {% empty %}
-        <li>Nenhum detalhe disponível.</li>
-    {% endfor %}
-</ul>
+            <hr class="my-4">
 
-<p>
-    <a href="javascript:history.back()">Voltar</a>
-</p>
-
+            <div class="d-flex gap-2">
+                <a href="javascript:history.back()" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
